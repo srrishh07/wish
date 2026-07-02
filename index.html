@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Loading&hellip;</title>
+<meta name="description" content="A cinematic birthday surprise experience." />
+
+<!-- Google Fonts: Poppins (system/UI voice) + Cormorant Garamond (emotional/display voice) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Golden thread progress indicator — the signature motif, present across every scene -->
+<svg class="thread-indicator" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
+  <path class="thread-indicator__track" d="M0,3 L100,3" />
+  <path class="thread-indicator__fill" d="M0,3 L100,3" />
+</svg>
+
+<main id="stage">
+
+  <!-- ============================================================ -->
+  <!-- SCENE 1 — CINEMATIC LOADING                                   -->
+  <!-- ============================================================ -->
+  <section id="scene-loading" class="scene scene--active" aria-label="Loading sequence">
+    <div class="terminal" role="status" aria-live="polite">
+      <div class="terminal__bar">
+        <span class="terminal__dot"></span>
+        <span class="terminal__dot"></span>
+        <span class="terminal__dot"></span>
+        <span class="terminal__bar-title">birthday.exe</span>
+      </div>
+      <div class="terminal__body">
+        <ul id="terminal-lines" class="terminal__lines"></ul>
+        <div class="terminal__progress">
+          <div id="terminal-progress-fill" class="terminal__progress-fill"></div>
+        </div>
+        <p id="terminal-percent" class="terminal__percent">0%</p>
+      </div>
+    </div>
+    <div id="glitch-overlay" class="glitch-overlay" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SCENE 2 — ENVELOPE                                             -->
+  <!-- ============================================================ -->
+  <section id="scene-envelope" class="scene" aria-label="An envelope waiting to be opened">
+    <div class="desk-scene">
+      <div class="desk-scene__glow"></div>
+      <div class="fairy-lights" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="envelope-wrap">
+        <button id="envelope" class="envelope" type="button" aria-label="Open the envelope">
+          <span class="envelope__shadow"></span>
+          <span class="envelope__back"></span>
+          <span class="envelope__letter-peek"></span>
+          <span class="envelope__flap"></span>
+          <span class="envelope__front-left"></span>
+          <span class="envelope__front-right"></span>
+          <span class="envelope__seal">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="18"/>
+              <path class="envelope__seal-heart" d="M20 29.5c-0.3 0-0.6-0.1-0.8-0.3-1.4-1.2-2.8-2.3-4-3.3-3.3-2.8-5.9-5-7.4-7.2C6.2 16.7 5.6 14.9 5.6 13c0-3.5 2.8-6.3 6.2-6.3 2 0 3.9 1 5.1 2.6l1.1 1.4 1.1-1.4c1.2-1.6 3.1-2.6 5.1-2.6 3.4 0 6.2 2.8 6.2 6.3 0 1.9-0.6 3.7-2.2 5.7-1.5 2.2-4.1 4.4-7.4 7.2-1.2 1-2.6 2.1-4 3.3-0.2 0.2-0.5 0.3-0.8 0.3Z"/>
+            </svg>
+          </span>
+        </button>
+        <p class="envelope__hint">💌 Tap the Envelope</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SCENE 3 — LETTER                                               -->
+  <!-- ============================================================ -->
+  <section id="scene-letter" class="scene" aria-label="A handwritten letter">
+    <div class="desk-scene desk-scene--letter">
+      <div class="desk-scene__glow"></div>
+      <div class="letter-paper">
+        <img src="assets/handwritten.png" alt="Handwritten birthday letter" class="letter-paper__image" />
+      </div>
+      <button id="letter-continue" class="btn btn--ghost" type="button">Continue</button>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SCENE 4 — STADIUM                                              -->
+  <!-- ============================================================ -->
+  <section id="scene-stadium" class="scene" aria-label="A night cricket stadium with a gift">
+    <div class="stadium-scene">
+      <div class="stadium-scene__floodlights" aria-hidden="true">
+        <span class="floodlight floodlight--1"></span>
+        <span class="floodlight floodlight--2"></span>
+        <span class="floodlight floodlight--3"></span>
+        <span class="floodlight floodlight--4"></span>
+      </div>
+      <div class="stadium-scene__fog" aria-hidden="true"></div>
+      <div class="stadium-scene__crowd" aria-hidden="true"></div>
+
+      <div id="gift-wrap" class="gift-wrap">
+        <button id="gift-box" class="gift-box" type="button" aria-label="Open the gift">
+          <span class="gift-box__shadow"></span>
+          <span class="gift-box__lid"></span>
+          <span class="gift-box__base"></span>
+          <span class="gift-box__ribbon-v"></span>
+          <span class="gift-box__ribbon-h"></span>
+          <span class="gift-box__bow">
+            <svg viewBox="0 0 60 40" aria-hidden="true">
+              <path d="M30 20 C10 0, 0 10, 8 22 C0 30, 12 38, 30 20 Z" />
+              <path d="M30 20 C50 0, 60 10, 52 22 C60 30, 48 38, 30 20 Z" />
+              <circle cx="30" cy="20" r="6" />
+            </svg>
+          </span>
+        </button>
+        <p id="gift-hint" class="gift-wrap__hint" aria-live="polite">🎁 Tap the Gift</p>
+      </div>
+
+      <div id="bat-reveal" class="bat-reveal" aria-hidden="true">
+        <div class="bat-reveal__glow"></div>
+        <img src="assets/bat.png" alt="Cricket bat" class="bat-reveal__img" />
+      </div>
+
+      <div id="stadium-message" class="stadium-message">
+        <p class="stadium-message__icon">🏏</p>
+        <h2>For the biggest Virat Kohli fan I know... 🏏❤️</h2>
+        <p class="stadium-message__line">Your Next Innings Begins</p>
+        <p class="stadium-message__line">Abb btao kesa lga gift 👀 </p>
+        <p class="stadium-message__line">Are ny ny thank you ny</p>
+        <p class="stadium-message__line">Abb mai itna bhi kuch khass nhi😌</p>
+        <button id="stadium-continue" class="btn btn--gold" type="button">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SCENE 5 — FINAL CELEBRATION                                    -->
+  <!-- ============================================================ -->
+  <section id="scene-finale" class="scene" aria-label="Birthday celebration">
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+    <div class="finale-scene">
+      <div class="balloons" aria-hidden="true">
+        <span class="balloon balloon--1"></span>
+        <span class="balloon balloon--2"></span>
+        <span class="balloon balloon--3"></span>
+        <span class="balloon balloon--4"></span>
+        <span class="balloon balloon--5"></span>
+      </div>
+
+      <h1 class="finale-title">Happy Birthday</h1>
+
+      <div class="finale-props">
+        <div class="prop prop--cake">
+          <img src="assets/cake.png" alt="Birthday cake" />
+        </div>
+        <div class="prop prop--flowers">
+          <img src="assets/flowers.png" alt="Bouquet of flowers" />
+        </div>
+      </div>
+
+      <!-- Decorative wrapped gifts using assets/gift.png, set to float gently. -->
+      <div class="finale-gifts" aria-hidden="true">
+        <span class="mini-gift mini-gift--1">
+          <img src="assets/gift.png" alt="" />
+        </span>
+        <span class="mini-gift mini-gift--2">
+          <img src="assets/gift.png" alt="" />
+        </span>
+        <span class="mini-gift mini-gift--3">
+          <img src="assets/gift.png" alt="" />
+        </span>
+      </div>
+
+      <div class="message-card">
+        <!-- Placeholder — personalize freely -->
+        <p>
+          Bas... surprises yahin khatam hote hain. 🎁
+
+        Hope ye chhota sa surprise tumhare face par ek smile le aaya ho.
+       Wishing you a year full of happiness, success, laughter, and unforgettable memories.
+
+        Ab bas aise hi haste rehna... Your best innings is still ahead. 🏏
+
+        Happy Birthday once again, ADitya! ❤️
+        </p>
+      </div>
+
+      <footer class="finale-footer">Made with ❤️ by SRISH</footer>
+
+      <!-- Background music: add assets/happy-birthday-music.mp3 for this to play.
+           Starts automatically when this scene appears; the button lets the user mute it. -->
+      <audio id="bg-music" src="assets/happy-birthday-music.mp3" loop preload="auto"></audio>
+      <button id="music-toggle" class="music-toggle" type="button" aria-label="Mute background music">
+        <span aria-hidden="true">🔊</span>
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
